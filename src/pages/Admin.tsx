@@ -262,17 +262,21 @@ export default function Admin() {
                   </Select>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="image">URL de l'image</Label>
-                  <Input
-                    id="image"
-                    type="url"
-                    value={formData.image_url}
-                    onChange={(e) =>
-                      setFormData({ ...formData, image_url: e.target.value })
-                    }
-                  />
-                </div>
+               <div className="space-y-2">
+  <Label htmlFor="image">Image locale</Label>
+  <Input
+    id="image"
+    type="file"
+    accept="image/*"
+    onChange={(e) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        const imageUrl = URL.createObjectURL(file);
+        setFormData({ ...formData, image_url: imageUrl });
+      }
+    }}
+  />
+</div>
 
                 <div className="flex items-center gap-2">
                   <input
